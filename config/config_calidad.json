@@ -1,0 +1,50 @@
+{
+  "sql_quality": {
+    "forbidden_data_types": ["TEXT"],
+    "date_columns_should_not_be_varchar": true,
+    "required_primary_keys": true,
+    "required_foreign_keys_in_normalized_model": true,
+    "forbidden_column_patterns": ["_y_", "info", "crudos"]
+  },
+  "tables": {
+    "Biblioteca_Data": {
+      "required_fields": ["titulo_libro", "autor_nombre", "categoria_y_descripcion", "editorial_info", "fecha_publicacion"],
+      "fields": {
+        "titulo_libro": {"type": "string", "max_length": 255, "required": true},
+        "autor_nombre": {"type": "string", "max_length": 255, "required": true},
+        "categoria_y_descripcion": {"type": "string", "required": true},
+        "editorial_info": {"type": "string", "max_length": 255, "required": true},
+        "fecha_publicacion": {"type": "date", "required": true, "formats": ["%Y-%m-%d", "%d/%m/%Y", "%Y"]}
+      }
+    },
+    "Prestamos_Crudos": {
+      "required_fields": ["id_prestamo", "nombre_usuario", "correo_usuario", "libros_prestados", "fecha_salida", "estado_prestamo"],
+      "fields": {
+        "id_prestamo": {"type": "integer", "required": true},
+        "nombre_usuario": {"type": "string", "required": true},
+        "correo_usuario": {"type": "email", "required": true},
+        "libros_prestados": {"type": "string", "required": true, "forbid_comma_list": true},
+        "fecha_salida": {"type": "date", "required": true, "formats": ["%Y-%m-%d"]},
+        "estado_prestamo": {"type": "enum", "required": true, "allowed": ["ACTIVO", "DEVUELTO", "VENCIDO"]}
+      }
+    },
+    "Inventario_Sedes": {
+      "required_fields": ["sede_nombre", "ubicacion_sede", "libro_asociado", "cantidad_total"],
+      "fields": {
+        "sede_nombre": {"type": "string", "required": true},
+        "ubicacion_sede": {"type": "string", "required": true},
+        "libro_asociado": {"type": "string", "required": true},
+        "cantidad_total": {"type": "integer", "required": true, "min": 0}
+      }
+    },
+    "Reseñas_Usuarios": {
+      "required_fields": ["usuario_id", "libro_titulo", "comentario", "calificacion"],
+      "fields": {
+        "usuario_id": {"type": "integer", "required": true},
+        "libro_titulo": {"type": "string", "required": true},
+        "comentario": {"type": "string", "required": false},
+        "calificacion": {"type": "integer", "required": true, "min": 1, "max": 5}
+      }
+    }
+  }
+}

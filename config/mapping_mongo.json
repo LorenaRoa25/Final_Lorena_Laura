@@ -1,0 +1,72 @@
+{
+  "database": "biblioteca_calidad",
+  "collections": [
+    {
+      "name": "books",
+      "source": "libros",
+      "query": "SELECT l.libro_id, l.titulo, l.fecha_publicacion, a.nombre AS autor, c.nombre AS categoria, c.descripcion, e.nombre AS editorial, e.ciudad FROM libros l JOIN autores a ON a.autor_id = l.autor_id JOIN categorias c ON c.categoria_id = l.categoria_id JOIN editoriales e ON e.editorial_id = l.editorial_id",
+      "id_field": "libro_id",
+      "fields": {
+        "libro_id": "_legacy_id",
+        "titulo": "title",
+        "fecha_publicacion": "published_at",
+        "autor": "author.name",
+        "categoria": "category.name",
+        "descripcion": "category.description",
+        "editorial": "publisher.name",
+        "ciudad": "publisher.city"
+      }
+    },
+    {
+      "name": "users",
+      "source": "usuarios",
+      "query": "SELECT usuario_id, nombre, correo, creado_en FROM usuarios",
+      "id_field": "usuario_id",
+      "fields": {
+        "usuario_id": "_legacy_id",
+        "nombre": "name",
+        "correo": "email",
+        "creado_en": "created_at"
+      }
+    },
+    {
+      "name": "loans",
+      "source": "prestamos",
+      "query": "SELECT p.prestamo_id, p.fecha_salida, p.fecha_devolucion, p.estado, u.usuario_id, u.nombre AS usuario, u.correo, l.libro_id, l.titulo FROM prestamos p JOIN usuarios u ON u.usuario_id = p.usuario_id JOIN detalle_prestamos dp ON dp.prestamo_id = p.prestamo_id JOIN libros l ON l.libro_id = dp.libro_id",
+      "id_field": "prestamo_id",
+      "group_by": "prestamo_id",
+      "fields": {
+        "prestamo_id": "_legacy_id",
+        "fecha_salida": "start_date",
+        "fecha_devolucion": "return_date",
+        "estado": "status",
+        "usuario_id": "user._legacy_id",
+        "usuario": "user.name",
+        "correo": "user.email"
+      },
+      "array": {
+        "name": "books",
+        "fields": {
+          "libro_id": "_legacy_id",
+          "titulo": "title"
+        }
+      }
+    },
+    {
+      "name": "reviews",
+      "source": "resenas",
+      "query": "SELECT r.resena_id, r.comentario, r.calificacion, r.fecha_resena, u.usuario_id, u.nombre AS usuario, l.libro_id, l.titulo FROM resenas r JOIN usuarios u ON u.usuario_id = r.usuario_id JOIN libros l ON l.libro_id = r.libro_id",
+      "id_field": "resena_id",
+      "fields": {
+        "resena_id": "_legacy_id",
+        "comentario": "comment",
+        "calificacion": "rating",
+        "fecha_resena": "reviewed_at",
+        "usuario_id": "user._legacy_id",
+        "usuario": "user.name",
+        "libro_id": "book._legacy_id",
+        "titulo": "book.title"
+      }
+    }
+  ]
+}
